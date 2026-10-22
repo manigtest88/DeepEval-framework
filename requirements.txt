@@ -1,0 +1,10 @@
+# Core evaluation framework
+deepeval>=3.0
+# AWS Bedrock judge (only needed when EVAL_PROVIDER=bedrock)
+boto3>=1.34
+aiobotocore>=2.13
+# Configuration & secrets
+python-dotenv>=1.0
+pyyaml>=6.0
+# Test runner
+pytest>=8.0

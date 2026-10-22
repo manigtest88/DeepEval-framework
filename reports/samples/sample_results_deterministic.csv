@@ -1,0 +1,85 @@
+run_id,case_id,case_status,suite,metric,kind,status,score,threshold,reason,query,latency_seconds
+20261001_110634,TC001,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,2 chunk(s) retrieved.,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,retrieval,source_hit_rate,deterministic,PASS,1.0,1.0,Retrieved 1/1 expected source(s).,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,generation,keyword_coverage,deterministic,PASS,1.0,0.5,Found 2/2 keyword(s).,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 158 <= 1500 chars.,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC001,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,How many days do I have to request a refund for an annual plan?,0.0
+20261001_110634,TC002,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,1 chunk(s) retrieved.,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,retrieval,source_hit_rate,deterministic,PASS,1.0,1.0,Retrieved 1/1 expected source(s).,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,generation,keyword_coverage,deterministic,PASS,1.0,0.5,Found 2/2 keyword(s).,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 150 <= 1500 chars.,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,How do I reset my password?,0.0
+20261001_110634,TC002,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,How do I reset my password?,0.0
+20261001_110634,TC003,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,1 chunk(s) retrieved.,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,retrieval,source_hit_rate,deterministic,PASS,1.0,1.0,Retrieved 1/1 expected source(s).,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,generation,keyword_coverage,deterministic,PASS,1.0,0.5,Found 1/1 keyword(s).,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 105 <= 1500 chars.,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,How much storage does the Pro plan include?,0.0
+20261001_110634,TC003,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,How much storage does the Pro plan include?,0.0
+20261001_110634,TC004,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,2 chunk(s) retrieved.,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,retrieval,source_hit_rate,deterministic,PASS,1.0,1.0,Retrieved 1/1 expected source(s).,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,generation,keyword_coverage,deterministic,PASS,1.0,0.5,Found 1/1 keyword(s).,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 129 <= 1500 chars.,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,Is customer support available on weekends?,0.0
+20261001_110634,TC004,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,Is customer support available on weekends?,0.0
+20261001_110634,TC005,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,1 chunk(s) retrieved.,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,retrieval,source_hit_rate,deterministic,PASS,1.0,1.0,Retrieved 1/1 expected source(s).,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,generation,keyword_coverage,deterministic,PASS,1.0,0.5,Found 2/2 keyword(s).,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 146 <= 1500 chars.,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC005,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,Where is my data stored and is it encrypted?,0.0
+20261001_110634,TC006,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,2 chunk(s) retrieved.,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,retrieval,source_hit_rate,deterministic,PASS,1.0,1.0,Retrieved 1/1 expected source(s).,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,generation,keyword_coverage,deterministic,PASS,1.0,0.5,Found 1/1 keyword(s).,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 126 <= 1500 chars.,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC006,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,Can I use SMS for two-factor authentication?,0.0
+20261001_110634,TC007,PASS,retrieval,contextual_relevancy,llm,SKIPPED,,0.5,LLM metrics turned off,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,retrieval,contextual_precision,llm,SKIPPED,,0.7,LLM metrics turned off,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,retrieval,contextual_recall,llm,SKIPPED,,0.7,LLM metrics turned off,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,retrieval,source_hit_rate,deterministic,SKIPPED,,1.0,test case has no expected_sources,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,retrieval,context_retrieved,deterministic,PASS,1.0,1.0,2 chunk(s) retrieved.,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,generation,faithfulness,llm,SKIPPED,,0.7,LLM metrics turned off,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,generation,answer_relevancy,llm,SKIPPED,,0.7,LLM metrics turned off,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,generation,keyword_coverage,deterministic,SKIPPED,,0.5,test case has no required_keywords,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,generation,answer_not_empty,deterministic,PASS,1.0,1.0,Answer is non-empty.,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,generation,answer_length,deterministic,PASS,1.0,1.0,Answer length 154 <= 1500 chars.,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,end_to_end,answer_correctness,llm,SKIPPED,,0.6,LLM metrics turned off,Does Acme Cloud offer a student discount?,0.0
+20261001_110634,TC007,PASS,end_to_end,latency,deterministic,PASS,1.0,1.0,Latency 0.000s <= 10.0s.,Does Acme Cloud offer a student discount?,0.0

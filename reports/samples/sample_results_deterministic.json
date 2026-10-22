@@ -1,0 +1,1087 @@
+{
+  "run_id": "20261001_110634",
+  "started_at": "2026-10-01T11:06:34+00:00",
+  "duration_seconds": 0.0,
+  "pipeline": "mock-keyword-rag",
+  "dataset": "rag_test_cases.json",
+  "judge_model": null,
+  "suites": [
+    "retrieval",
+    "generation",
+    "end_to_end"
+  ],
+  "status": "PASS",
+  "summary": {
+    "total_cases": 7,
+    "overall": {
+      "PASS": 7,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIPPED": 0
+    },
+    "pass_rate": 1.0,
+    "per_suite": {
+      "retrieval": {
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0
+      },
+      "generation": {
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0
+      },
+      "end_to_end": {
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0
+      }
+    },
+    "per_metric": {
+      "contextual_relevancy": {
+        "suite": "retrieval",
+        "kind": "llm",
+        "threshold": 0.5,
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 7,
+        "avg_score": null,
+        "pass_rate": null
+      },
+      "contextual_precision": {
+        "suite": "retrieval",
+        "kind": "llm",
+        "threshold": 0.7,
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 7,
+        "avg_score": null,
+        "pass_rate": null
+      },
+      "contextual_recall": {
+        "suite": "retrieval",
+        "kind": "llm",
+        "threshold": 0.7,
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 7,
+        "avg_score": null,
+        "pass_rate": null
+      },
+      "context_retrieved": {
+        "suite": "retrieval",
+        "kind": "deterministic",
+        "threshold": 1.0,
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "source_hit_rate": {
+        "suite": "retrieval",
+        "kind": "deterministic",
+        "threshold": 1.0,
+        "PASS": 6,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 1,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "faithfulness": {
+        "suite": "generation",
+        "kind": "llm",
+        "threshold": 0.7,
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 7,
+        "avg_score": null,
+        "pass_rate": null
+      },
+      "answer_relevancy": {
+        "suite": "generation",
+        "kind": "llm",
+        "threshold": 0.7,
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 7,
+        "avg_score": null,
+        "pass_rate": null
+      },
+      "answer_not_empty": {
+        "suite": "generation",
+        "kind": "deterministic",
+        "threshold": 1.0,
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "keyword_coverage": {
+        "suite": "generation",
+        "kind": "deterministic",
+        "threshold": 0.5,
+        "PASS": 6,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 1,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "answer_length": {
+        "suite": "generation",
+        "kind": "deterministic",
+        "threshold": 1.0,
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      },
+      "answer_correctness": {
+        "suite": "end_to_end",
+        "kind": "llm",
+        "threshold": 0.6,
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 7,
+        "avg_score": null,
+        "pass_rate": null
+      },
+      "latency": {
+        "suite": "end_to_end",
+        "kind": "deterministic",
+        "threshold": 1.0,
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIPPED": 0,
+        "avg_score": 1.0,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TC001",
+      "query": "How many days do I have to request a refund for an annual plan?",
+      "tags": [
+        "billing",
+        "smoke"
+      ],
+      "expected_output": "Annual plans can be refunded in full within 30 days of purchase.",
+      "actual_output": "Acme Cloud offers a full refund within 30 days of purchase for annual plans. Refunds are processed to the original payment method within 5 to 7 business days.",
+      "retrieval_context": [
+        "Acme Cloud offers a full refund within 30 days of purchase for annual plans. Monthly plans are not eligible for refunds, but can be cancelled at any time. Refunds are processed to the original payment method within 5 to 7 business days.",
+        "The Free plan includes 5 GB of storage. The Pro plan includes 1 TB of storage. The Enterprise plan includes unlimited storage with a fair-use policy. Additional storage for the Pro plan costs $2 per 100 GB per month."
+      ],
+      "source_ids": [
+        "doc_refund_policy",
+        "doc_storage_limits"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "2 chunk(s) retrieved."
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Retrieved 1/1 expected source(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 0.5,
+          "reason": "Found 2/2 keyword(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 158 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "TC002",
+      "query": "How do I reset my password?",
+      "tags": [
+        "account",
+        "smoke"
+      ],
+      "expected_output": "Click 'Forgot password' on the login page and enter your account email; a reset link valid for 24 hours will be emailed to you.",
+      "actual_output": "To reset your password, click 'Forgot password' on the login page and enter your account email. A reset link valid for 24 hours is sent to that email.",
+      "retrieval_context": [
+        "To reset your password, click 'Forgot password' on the login page and enter your account email. A reset link valid for 24 hours is sent to that email. If you do not receive the email, check your spam folder or contact support."
+      ],
+      "source_ids": [
+        "doc_password_reset"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "1 chunk(s) retrieved."
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Retrieved 1/1 expected source(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 0.5,
+          "reason": "Found 2/2 keyword(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 150 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "TC003",
+      "query": "How much storage does the Pro plan include?",
+      "tags": [
+        "plans"
+      ],
+      "expected_output": "The Pro plan includes 1 TB of storage.",
+      "actual_output": "The Pro plan includes 1 TB of storage. Additional storage for the Pro plan costs $2 per 100 GB per month.",
+      "retrieval_context": [
+        "The Free plan includes 5 GB of storage. The Pro plan includes 1 TB of storage. The Enterprise plan includes unlimited storage with a fair-use policy. Additional storage for the Pro plan costs $2 per 100 GB per month."
+      ],
+      "source_ids": [
+        "doc_storage_limits"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "1 chunk(s) retrieved."
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Retrieved 1/1 expected source(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 0.5,
+          "reason": "Found 1/1 keyword(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 105 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "TC004",
+      "query": "Is customer support available on weekends?",
+      "tags": [
+        "support"
+      ],
+      "expected_output": "No. Standard support is available Monday to Friday, 9 AM to 6 PM CET. Only Enterprise customers have 24/7 phone support.",
+      "actual_output": "Customer support is available Monday to Friday, 9 AM to 6 PM Central European Time. Enterprise customers have 24/7 phone support.",
+      "retrieval_context": [
+        "Customer support is available Monday to Friday, 9 AM to 6 PM Central European Time. Enterprise customers have 24/7 phone support. Average email response time is under 4 hours during business hours.",
+        "To reset your password, click 'Forgot password' on the login page and enter your account email. A reset link valid for 24 hours is sent to that email. If you do not receive the email, check your spam folder or contact support."
+      ],
+      "source_ids": [
+        "doc_support_hours",
+        "doc_password_reset"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "2 chunk(s) retrieved."
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Retrieved 1/1 expected source(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 0.5,
+          "reason": "Found 1/1 keyword(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 129 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "TC005",
+      "query": "Where is my data stored and is it encrypted?",
+      "tags": [
+        "security"
+      ],
+      "expected_output": "Data is stored in EU data centers in Frankfurt and Amsterdam, encrypted at rest with AES-256 and in transit with TLS 1.3.",
+      "actual_output": "Customer data is stored in EU data centers in Frankfurt and Amsterdam. All files are encrypted at rest using AES-256 and in transit using TLS 1.3.",
+      "retrieval_context": [
+        "All files are encrypted at rest using AES-256 and in transit using TLS 1.3. Acme Cloud is ISO 27001 certified. Customer data is stored in EU data centers in Frankfurt and Amsterdam."
+      ],
+      "source_ids": [
+        "doc_data_security"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "1 chunk(s) retrieved."
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Retrieved 1/1 expected source(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 0.5,
+          "reason": "Found 2/2 keyword(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 146 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "TC006",
+      "query": "Can I use SMS for two-factor authentication?",
+      "tags": [
+        "security",
+        "negative"
+      ],
+      "expected_output": "No, SMS-based two-factor authentication is not supported. You can use an authenticator app or a hardware security key.",
+      "actual_output": "Two-factor authentication (2FA) can be enabled under Settings > Security. SMS-based 2FA is not supported for security reasons.",
+      "retrieval_context": [
+        "Two-factor authentication (2FA) can be enabled under Settings > Security. Acme Cloud supports authenticator apps and hardware security keys. SMS-based 2FA is not supported for security reasons.",
+        "The Free plan includes 5 GB of storage. The Pro plan includes 1 TB of storage. The Enterprise plan includes unlimited storage with a fair-use policy. Additional storage for the Pro plan costs $2 per 100 GB per month."
+      ],
+      "source_ids": [
+        "doc_two_factor",
+        "doc_storage_limits"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "2 chunk(s) retrieved."
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Retrieved 1/1 expected source(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 0.5,
+          "reason": "Found 1/1 keyword(s)."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 126 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case_id": "TC007",
+      "query": "Does Acme Cloud offer a student discount?",
+      "tags": [
+        "out-of-scope"
+      ],
+      "expected_output": "There is no information about a student discount in the available documentation.",
+      "actual_output": "Acme Cloud offers a full refund within 30 days of purchase for annual plans. Monthly plans are not eligible for refunds, but can be cancelled at any time.",
+      "retrieval_context": [
+        "Acme Cloud offers a full refund within 30 days of purchase for annual plans. Monthly plans are not eligible for refunds, but can be cancelled at any time. Refunds are processed to the original payment method within 5 to 7 business days.",
+        "All files are encrypted at rest using AES-256 and in transit using TLS 1.3. Acme Cloud is ISO 27001 certified. Customer data is stored in EU data centers in Frankfurt and Amsterdam."
+      ],
+      "source_ids": [
+        "doc_refund_policy",
+        "doc_data_security"
+      ],
+      "latency_seconds": 0.0,
+      "error": null,
+      "metrics": [
+        {
+          "suite": "retrieval",
+          "metric": "contextual_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_precision",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "contextual_recall",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "source_hit_rate",
+          "kind": "deterministic",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 1.0,
+          "reason": "test case has no expected_sources"
+        },
+        {
+          "suite": "retrieval",
+          "metric": "context_retrieved",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "2 chunk(s) retrieved."
+        },
+        {
+          "suite": "generation",
+          "metric": "faithfulness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_relevancy",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.7,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "generation",
+          "metric": "keyword_coverage",
+          "kind": "deterministic",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.5,
+          "reason": "test case has no required_keywords"
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_not_empty",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer is non-empty."
+        },
+        {
+          "suite": "generation",
+          "metric": "answer_length",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Answer length 154 <= 1500 chars."
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "answer_correctness",
+          "kind": "llm",
+          "status": "SKIPPED",
+          "score": null,
+          "threshold": 0.6,
+          "reason": "LLM metrics turned off"
+        },
+        {
+          "suite": "end_to_end",
+          "metric": "latency",
+          "kind": "deterministic",
+          "status": "PASS",
+          "score": 1.0,
+          "threshold": 1.0,
+          "reason": "Latency 0.000s <= 10.0s."
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}

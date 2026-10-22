@@ -1,0 +1,40 @@
+# Metric configuration.
+#
+# Every metric has:
+#   enabled:   turn the metric on/off without touching code
+#   threshold: minimum score (0.0 - 1.0) needed to PASS
+#
+# Metrics are grouped into three suites so retrieval, generation and
+# end-to-end quality are evaluated and reported separately.
+
+judge:
+  # EVAL_PROVIDER / EVAL_MODEL env vars override these fallbacks.
+  provider: openai          # openai | bedrock
+  model: gpt-4.1-mini
+  include_reason: true
+  strict_mode: false
+
+suites:
+  retrieval:
+    # --- LLM-based (DeepEval) ---
+    contextual_relevancy:   {enabled: true, threshold: 0.5}
+    contextual_precision:   {enabled: true, threshold: 0.7}   # needs expected_output
+    contextual_recall:      {enabled: true, threshold: 0.7}   # needs expected_output
+    # --- Deterministic ---
+    context_retrieved:      {enabled: true, threshold: 1.0}   # at least one chunk returned
+    source_hit_rate:        {enabled: true, threshold: 1.0}   # needs expected_sources
+
+  generation:
+    # --- LLM-based (DeepEval) ---
+    faithfulness:           {enabled: true, threshold: 0.7}
+    answer_relevancy:       {enabled: true, threshold: 0.7}
+    # --- Deterministic ---
+    answer_not_empty:       {enabled: true, threshold: 1.0}
+    keyword_coverage:       {enabled: true, threshold: 0.5}   # needs required_keywords
+    answer_length:          {enabled: true, threshold: 1.0, max_chars: 1500}
+
+  end_to_end:
+    # --- LLM-based (DeepEval GEval) ---
+    answer_correctness:     {enabled: true, threshold: 0.6}   # needs expected_output
+    # --- Deterministic ---
+    latency:                {enabled: true, threshold: 1.0, max_seconds: 10}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "REC001",
+    "query": "How long is the password reset link valid?",
+    "expected_output": "The password reset link is valid for 24 hours.",
+    "expected_sources": ["doc_password_reset"],
+    "required_keywords": ["24 hours"],
+    "tags": ["recorded"],
+    "actual_output": "The reset link stays valid for 24 hours after it is sent to your email.",
+    "retrieval_context": ["To reset your password, click 'Forgot password' on the login page and enter your account email. A reset link valid for 24 hours is sent to that email."],
+    "source_ids": ["doc_password_reset"]
+  },
+  {
+    "id": "REC002",
+    "query": "Does the Enterprise plan have a storage limit?",
+    "expected_output": "Enterprise has unlimited storage under a fair-use policy.",
+    "expected_sources": ["doc_storage_limits"],
+    "required_keywords": ["unlimited"],
+    "tags": ["recorded", "hallucination-example"],
+    "actual_output": "Enterprise is capped at 10 TB of storage, and extra storage is free.",
+    "retrieval_context": ["The Enterprise plan includes unlimited storage with a fair-use policy."],
+    "source_ids": ["doc_storage_limits"]
+  }
+]

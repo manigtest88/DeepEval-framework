@@ -1,0 +1,32 @@
+[
+  {
+    "id": "doc_refund_policy",
+    "title": "Refund policy",
+    "content": "Acme Cloud offers a full refund within 30 days of purchase for annual plans. Monthly plans are not eligible for refunds, but can be cancelled at any time. Refunds are processed to the original payment method within 5 to 7 business days."
+  },
+  {
+    "id": "doc_password_reset",
+    "title": "Password reset",
+    "content": "To reset your password, click 'Forgot password' on the login page and enter your account email. A reset link valid for 24 hours is sent to that email. If you do not receive the email, check your spam folder or contact support."
+  },
+  {
+    "id": "doc_storage_limits",
+    "title": "Storage limits per plan",
+    "content": "The Free plan includes 5 GB of storage. The Pro plan includes 1 TB of storage. The Enterprise plan includes unlimited storage with a fair-use policy. Additional storage for the Pro plan costs $2 per 100 GB per month."
+  },
+  {
+    "id": "doc_support_hours",
+    "title": "Customer support hours",
+    "content": "Customer support is available Monday to Friday, 9 AM to 6 PM Central European Time. Enterprise customers have 24/7 phone support. Average email response time is under 4 hours during business hours."
+  },
+  {
+    "id": "doc_data_security",
+    "title": "Data security and encryption",
+    "content": "All files are encrypted at rest using AES-256 and in transit using TLS 1.3. Acme Cloud is ISO 27001 certified. Customer data is stored in EU data centers in Frankfurt and Amsterdam."
+  },
+  {
+    "id": "doc_two_factor",
+    "title": "Two-factor authentication",
+    "content": "Two-factor authentication (2FA) can be enabled under Settings > Security. Acme Cloud supports authenticator apps and hardware security keys. SMS-based 2FA is not supported for security reasons."
+  }
+]

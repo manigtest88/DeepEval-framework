@@ -1,0 +1,58 @@
+[
+  {
+    "id": "TC001",
+    "query": "How many days do I have to request a refund for an annual plan?",
+    "expected_output": "Annual plans can be refunded in full within 30 days of purchase.",
+    "expected_sources": ["doc_refund_policy"],
+    "required_keywords": ["30 days", "annual"],
+    "tags": ["billing", "smoke"]
+  },
+  {
+    "id": "TC002",
+    "query": "How do I reset my password?",
+    "expected_output": "Click 'Forgot password' on the login page and enter your account email; a reset link valid for 24 hours will be emailed to you.",
+    "expected_sources": ["doc_password_reset"],
+    "required_keywords": ["Forgot password", "email"],
+    "tags": ["account", "smoke"]
+  },
+  {
+    "id": "TC003",
+    "query": "How much storage does the Pro plan include?",
+    "expected_output": "The Pro plan includes 1 TB of storage.",
+    "expected_sources": ["doc_storage_limits"],
+    "required_keywords": ["1 TB"],
+    "tags": ["plans"]
+  },
+  {
+    "id": "TC004",
+    "query": "Is customer support available on weekends?",
+    "expected_output": "No. Standard support is available Monday to Friday, 9 AM to 6 PM CET. Only Enterprise customers have 24/7 phone support.",
+    "expected_sources": ["doc_support_hours"],
+    "required_keywords": ["Monday to Friday"],
+    "tags": ["support"]
+  },
+  {
+    "id": "TC005",
+    "query": "Where is my data stored and is it encrypted?",
+    "expected_output": "Data is stored in EU data centers in Frankfurt and Amsterdam, encrypted at rest with AES-256 and in transit with TLS 1.3.",
+    "expected_sources": ["doc_data_security"],
+    "required_keywords": ["AES-256", "Frankfurt"],
+    "tags": ["security"]
+  },
+  {
+    "id": "TC006",
+    "query": "Can I use SMS for two-factor authentication?",
+    "expected_output": "No, SMS-based two-factor authentication is not supported. You can use an authenticator app or a hardware security key.",
+    "expected_sources": ["doc_two_factor"],
+    "required_keywords": ["not supported"],
+    "tags": ["security", "negative"]
+  },
+  {
+    "id": "TC007",
+    "query": "Does Acme Cloud offer a student discount?",
+    "expected_output": "There is no information about a student discount in the available documentation.",
+    "expected_sources": [],
+    "required_keywords": [],
+    "tags": ["out-of-scope"]
+  }
+]

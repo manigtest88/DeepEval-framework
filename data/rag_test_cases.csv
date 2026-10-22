@@ -1,0 +1,4 @@
+id,query,expected_output,expected_sources,required_keywords,tags
+CSV001,How much storage does the Free plan include?,The Free plan includes 5 GB of storage.,doc_storage_limits,5 GB,plans|smoke
+CSV002,Which 2FA methods are supported?,Authenticator apps and hardware security keys are supported. SMS is not supported.,doc_two_factor,authenticator|hardware,security
+CSV003,How long does a refund take to process?,Refunds are processed to the original payment method within 5 to 7 business days.,doc_refund_policy,5 to 7 business days,billing
