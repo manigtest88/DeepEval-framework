@@ -74,20 +74,75 @@ class ContextRetrievedMetric(DeterministicMetric):
         return 0.0, "No context was retrieved."
 
 
+def _extract_filename(path_or_id: str) -> str:
+    """Extract the base file name from a path or document identifier.
+
+    Handles forward slashes, backslashes, URL paths, and leading/trailing whitespace.
+    Examples:
+        'Ask-Me/Operations FAQ’s/ISOFAQ.pdf' -> 'ISOFAQ.pdf'
+        'Ask-Me\\Operations FAQ’s\\ISOFAQ.pdf' -> 'ISOFAQ.pdf'
+        'ISOFAQ.pdf' -> 'ISOFAQ.pdf'
+    """
+    if not path_or_id:
+        return ""
+    clean = str(path_or_id).strip().replace("\\", "/")
+    parts = [p.strip() for p in clean.split("/") if p.strip()]
+    return parts[-1] if parts else clean
+
+
 class SourceHitRateMetric(DeterministicMetric):
-    """Fraction of expected source documents that were actually retrieved."""
+    """Fraction of expected source documents that were actually retrieved.
+
+    Compares the base file name / document ID rather than requiring an exact match
+    against the complete retrieved path.
+    e.g. 'Ask-Me/Operations FAQ’s/ISOFAQ.pdf' matches 'ISOFAQ.pdf'.
+    """
 
     metric_name = "Source Hit Rate"
 
     def _evaluate(self, test_case):
-        expected = set(_meta(test_case, "expected_sources", []))
-        retrieved = set(_meta(test_case, "source_ids", []))
-        hits = expected & retrieved
-        score = len(hits) / len(expected)
-        missing = sorted(expected - retrieved)
-        reason = f"Retrieved {len(hits)}/{len(expected)} expected source(s)."
+        expected_raw = _meta(test_case, "expected_sources", [])
+        if not expected_raw:
+            return 1.0, "No expected sources specified."
+
+        # Keep original expected items deduplicated
+        expected_sources: list[str] = []
+        for exp in expected_raw:
+            s = str(exp).strip()
+            if s and s not in expected_sources:
+                expected_sources.append(s)
+
+        if not expected_sources:
+            return 1.0, "No expected sources specified."
+
+        retrieved_raw = _meta(test_case, "source_ids", [])
+        retrieved_entries = [
+            (str(r).strip(), _extract_filename(r).lower())
+            for r in retrieved_raw
+            if str(r).strip()
+        ]
+
+        hits: list[str] = []
+        missing: list[str] = []
+
+        for exp in expected_sources:
+            exp_filename = _extract_filename(exp).lower()
+            matching_paths = [
+                raw_path for raw_path, r_fn in retrieved_entries if r_fn == exp_filename
+            ]
+            if matching_paths:
+                hits.append(exp)
+            else:
+                missing.append(exp)
+
+        score = len(hits) / len(expected_sources)
+        reason = f"Retrieved {len(hits)}/{len(expected_sources)} expected source(s)."
         if missing:
-            reason += f" Missing: {missing}. Got: {sorted(retrieved)}."
+            raw_got = [r[0] for r in retrieved_entries]
+            reason += f" Missing: {missing}. Got: {raw_got}."
+        else:
+            reason += f" Found matching documents: {hits}."
+
         return score, reason
 
 
@@ -110,9 +165,23 @@ class KeywordCoverageMetric(DeterministicMetric):
 
     def _evaluate(self, test_case):
         keywords = _meta(test_case, "required_keywords", [])
+        if not keywords:
+            return 1.0, "No keywords required."
         answer = (test_case.actual_output or "").lower()
-        found = [k for k in keywords if k.lower() in answer]
-        missing = [k for k in keywords if k not in found]
+        found = []
+        missing = []
+        for k in keywords:
+            k_clean = k.lower().strip()
+            if "/" in k_clean:
+                alternatives = [alt.strip() for alt in k_clean.split("/") if alt.strip()]
+                if any(alt in answer for alt in alternatives) or k_clean in answer:
+                    found.append(k)
+                else:
+                    missing.append(k)
+            elif k_clean in answer:
+                found.append(k)
+            else:
+                missing.append(k)
         reason = f"Found {len(found)}/{len(keywords)} keyword(s)."
         if missing:
             reason += f" Missing: {missing}."

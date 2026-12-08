@@ -1,5 +1,5 @@
-# Example CI pipeline. Deterministic checks run on every push for free;
-# the LLM-judged evaluation runs only when the OPENAI_API_KEY secret exists.
+# CI pipeline: unit tests and deterministic checks run on every push for free;
+# full LLM-judged evaluation runs when AWS Bedrock credentials are configured.
 name: RAG evaluation
 
 on:
@@ -12,7 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,11 +27,11 @@ jobs:
       - name: Framework unit tests
         run: pytest tests/unit -q
 
-      - name: Deterministic RAG checks
-        run: python run_evaluation.py --no-llm
+      - name: Deterministic RAG checks (offline mock pipeline)
+        run: python run_evaluation.py --no-llm --pipeline pipeline.mock_pipeline:MockRAGPipeline --dataset data/rag_test_cases.json
 
-      - name: Full RAG evaluation (LLM judge)
-        if: env.OPENAI_API_KEY != ''
+      - name: Full RAG evaluation (AWS Bedrock LLM judge)
+        if: env.AWS_ACCESS_KEY_ID != ''
         run: python run_evaluation.py
 
       - name: Publish report to job summary

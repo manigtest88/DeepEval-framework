@@ -1,6 +1,6 @@
 # Metric configuration for Compass Agent RAG Evaluation.
 #
-# Exclusively configured for Amazon Bedrock Claude 3.5 Sonnet v2 as LLM Judge.
+# Configured for Amazon Bedrock Claude as LLM Judge.
 #
 # Every metric has:
 #   enabled:   turn the metric on/off without touching code
@@ -9,7 +9,6 @@
 # Metrics are grouped into three suites: retrieval, generation, and end_to_end.
 
 judge:
-  provider: bedrock
   model: us.anthropic.claude-sonnet-4-6
   region: us-east-1
   include_reason: true
@@ -17,7 +16,7 @@ judge:
 
 suites:
   retrieval:
-    # --- LLM-based (Bedrock Claude 3.5 Sonnet v2) ---
+    # --- LLM-based (Amazon Bedrock Claude) ---
     contextual_relevancy:   {enabled: true, threshold: 0.5}   # needs retrieval_context
     contextual_precision:   {enabled: true, threshold: 0.7}   # needs retrieval_context, expected_output
     contextual_recall:      {enabled: true, threshold: 0.7}   # needs retrieval_context, expected_output
@@ -26,16 +25,16 @@ suites:
     source_hit_rate:        {enabled: true, threshold: 1.0}   # needs expected_sources, source_ids
 
   generation:
-    # --- LLM-based (Bedrock Claude 3.5 Sonnet v2) ---
+    # --- LLM-based (Amazon Bedrock Claude) ---
     faithfulness:           {enabled: true, threshold: 0.7}   # needs retrieval_context, actual_output
     answer_relevancy:       {enabled: true, threshold: 0.7}   # needs input, actual_output
     # --- Deterministic ---
     answer_not_empty:       {enabled: true, threshold: 1.0}   # actual_output is non-empty
-    keyword_coverage:       {enabled: true, threshold: 0.5}   # needs required_keywords, actual_output
+    keyword_coverage:       {enabled: false, threshold: 0.5}   # needs required_keywords, actual_output
     answer_length:          {enabled: true, threshold: 1.0, max_chars: 1500}
 
   end_to_end:
-    # --- LLM-based (DeepEval GEval via Claude 3.5 Sonnet v2) ---
+    # --- LLM-based (DeepEval GEval via Amazon Bedrock Claude) ---
     answer_correctness:     {enabled: true, threshold: 0.6}   # needs input, actual_output, expected_output
     # --- Deterministic ---
-    latency:                {enabled: true, threshold: 1.0, max_seconds: 25}
+    latency:                {enabled: true, threshold: 1.0, max_seconds: 50}

@@ -1,6 +1,6 @@
 """Factories for DeepEval's LLM-judged RAG metrics.
 
-Exclusively uses Amazon Bedrock Claude 3.5 Sonnet v2 as the LLM-as-a-Judge.
+Uses Amazon Bedrock Claude as the LLM-as-a-Judge.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ log = get_logger("llm_metrics")
 
 @lru_cache(maxsize=None)
 def _bedrock_judge_model(model: str, region: str):
-    """Return AmazonBedrockModel configured for Claude 3.5 Sonnet v2.
+    """Return AmazonBedrockModel configured for the judge model.
 
     Credentials resolve automatically via AWS standard provider chain:
     - AWS_ACCESS_KEY_ID & AWS_SECRET_ACCESS_KEY (& AWS_SESSION_TOKEN)
@@ -115,7 +115,7 @@ def answer_relevancy(settings: Settings, threshold: float):
 def answer_correctness(settings: Settings, threshold: float):
     """End-to-end: does the answer factually match the expected ground-truth answer?
     
-    Evaluated with Claude 3.5 Sonnet v2 using DeepEval's GEval rubric.
+    Evaluated with Amazon Bedrock Claude using DeepEval's GEval rubric.
     Required fields: input, actual_output, expected_output.
     """
     return GEval(

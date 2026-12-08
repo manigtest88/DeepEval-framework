@@ -104,43 +104,51 @@ The framework evaluates 12 metrics across three suites:
 
 ```
 DeepEval-framework/
-├── agentcore_client.py        # Dedicated AgentCore SDK client (boto3 invoke_harness / invoke_agent_runtime)
+├── agentcore_client.py           # Dedicated AgentCore SDK client (boto3 invoke_harness / invoke_agent_runtime)
+├── adapters/                     # Backward-compatible adapter module aliases
 ├── config/
-│   ├── settings.py            # Central configuration loaded from .env
-│   └── thresholds.yaml        # Metric thresholds, rubric weights, and model definitions
+│   ├── settings.py               # Central configuration loaded from .env
+│   └── thresholds.yaml           # Metric thresholds and model definitions
 ├── data/
-│   ├── compass_test_cases.csv # 10 Golden test cases with queries, expected outputs, keywords, sources
-│   ├── knowledge_base.json    # Local documents for offline mock testing
-│   ├── rag_test_cases.json    # Reference JSON dataset
-│   └── rag_test_cases.csv     # Reference CSV dataset
+│   ├── compass_test_cases.csv    # 10 Golden test cases with queries, expected outputs, keywords, sources
+│   ├── knowledge_base.json       # Local documents for offline mock / fallback testing
+│   ├── rag_test_cases.json       # Reference JSON dataset
+│   ├── rag_test_cases.csv        # Reference CSV dataset
+│   └── recorded_outputs.json     # Sample pre-recorded dataset for RecordedPipeline
 ├── pipeline/
-│   ├── base.py                # RAGPipeline interface & RAGResponse model
-│   ├── agentcore_adapter.py   # Adapter invoking live AgentCore and returning RAGResponse
-│   ├── compass_adapter.py     # HTTP / SigV4 adapter for Amazon API Gateway
-│   ├── mock_pipeline.py       # Offline local mock pipeline
-│   └── recorded_pipeline.py   # Offline replay pipeline
+│   ├── base.py                   # RAGPipeline interface & RAGResponse model
+│   ├── agentcore_adapter.py      # Adapter invoking live AgentCore and returning RAGResponse
+│   ├── compass_rag_adapter.py    # Direct / HTTP adapter for Custom Compass RAG Pipeline
+│   ├── compass_adapter.py        # HTTP / SigV4 adapter for Amazon API Gateway
+│   ├── custom_pipeline_template.py # Starter template for custom RAG pipeline adapters
+│   ├── mock_pipeline.py          # Offline local mock pipeline
+│   └── recorded_pipeline.py      # Offline replay pipeline
 ├── metrics/
-│   ├── deterministic.py       # Rule-based custom DeepEval metrics (keywords, latency, length)
-│   ├── llm_metrics.py         # Bedrock Claude judge metric factories (GEval, Relevancy, Faithfulness)
-│   └── registry.py            # Metric registry & dependency resolution
+│   ├── deterministic.py          # Rule-based custom DeepEval metrics (keywords, latency, length)
+│   ├── llm_metrics.py            # Bedrock Claude judge metric factories (GEval, Relevancy, Faithfulness)
+│   └── registry.py               # Metric registry & dependency resolution
 ├── evaluation/
-│   ├── data_loader.py         # CSV & JSON loader with limit & filtering support
-│   ├── test_case_builder.py   # Maps RAGResponse + RAGTestCase to LLMTestCase
-│   ├── evaluator.py           # Resilient batch evaluation execution engine
-│   ├── runner.py              # CLI evaluation runner supporting suites, limits, and profiles
-│   └── reporter.py            # Multi-format report generator (MD, JSON, CSV)
+│   ├── data_loader.py            # CSV & JSON loader with limit & filtering support
+│   ├── test_case_builder.py      # Maps RAGResponse + RAGTestCase to LLMTestCase
+│   ├── evaluator.py              # Resilient batch evaluation execution engine
+│   ├── runner.py                 # CLI evaluation runner supporting suites, limits, and profiles
+│   └── reporter.py               # Multi-format report generator (MD, JSON, CSV)
 ├── tests/
 │   ├── test_agentcore_connection.py # Smoke test for AgentCore Runtime / Harness connectivity
-│   ├── test_judge_model.py          # Smoke test for Bedrock Judge Model (Claude Sonnet)
+│   ├── test_judge_model.py          # Smoke test for Bedrock Judge Model
 │   ├── test_correctness.py          # Single-case DeepEval GEval evaluation test
-│   ├── unit/                        # Unit tests for adapters and metrics
+│   ├── test_session_persistence.py  # Multi-turn conversational session persistence test
+│   ├── test_compass_rag_adapter.py  # Smoke and unit tests for CustomCompassRAGAdapter
+│   ├── unit/                        # Offline unit tests for adapters, framework, and metrics
 │   └── rag/                         # Pytest test suites (retrieval, generation, e2e)
-├── reports/                   # Timestamped evaluation reports (results.json, results.csv, report.md)
-├── run_evaluation.py          # Entrypoint CLI script
-├── requirements.txt           # Python dependencies
-├── pytest.ini                 # Pytest configuration
-├── .env.example               # Environment variables template
-└── .env                       # Local environment variables & active credentials (git-ignored)
+├── docs/                         # Architecture and incremental build guides
+├── reports/                      # Timestamped evaluation reports (results.json, results.csv, report.md)
+├── run_evaluation.py             # Entrypoint CLI script
+├── evaluate_compass_rag.py       # Dedicated CLI runner for CustomCompassRAGAdapter
+├── requirements.txt              # Python dependencies
+├── pytest.ini                    # Pytest configuration
+├── .env.example                  # Environment variables template
+└── .env                          # Local environment variables & active credentials (git-ignored)
 ```
 
 ---
@@ -289,19 +297,19 @@ python -m evaluation.runner --suite generation
 python -m evaluation.runner --suite retrieval
 ```
 
-### 6.3 Run Deterministic Checks Only (Fast & Free)
+### 7.4 Run Deterministic Checks Only (Fast & Free)
 Evaluates rule-based metrics without invoking the LLM judge:
 ```bash
 python -m evaluation.runner --no-llm
 ```
 
-### 6.4 Run Full Golden Dataset Evaluation
+### 7.5 Run Full Golden Dataset Evaluation
 Evaluates all 10 test cases in `data/compass_test_cases.csv`:
 ```bash
 python -m evaluation.runner
 ```
 
-### 6.5 Pytest Integration (CI/CD Gates)
+### 7.6 Pytest Integration (CI/CD Gates)
 ```bash
 # Run deterministic checks via pytest:
 EVAL_NO_LLM=true pytest tests/rag
@@ -312,7 +320,7 @@ pytest tests/rag -m e2e
 
 ---
 
-## 7. Reports & Evaluation Artifacts
+## 8. Reports & Evaluation Artifacts
 
 Evaluation results are automatically written to a timestamped directory under `reports/YYYYMMDD_HHMMSS/` and mirrored to `reports/latest.*`:
 
@@ -330,7 +338,7 @@ Evaluation results are automatically written to a timestamped directory under `r
 
 ---
 
-## 8. Troubleshooting & FAQ
+## 9. Troubleshooting & FAQ
 
 ### Issue: `ValidationException: The agent runtime is managed by a harness...`
 - **Cause**: Amazon Bedrock AgentCore distinguishes between standalone agent runtimes and harness-managed runtimes. Harness-managed runtimes must be invoked via `InvokeHarness` rather than `InvokeAgentRuntime`.

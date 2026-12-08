@@ -102,6 +102,39 @@ def test_source_hit_rate_partial():
     assert m.score == 0.5 and not m.is_successful() and "Missing: ['b']" in m.reason
 
 
+def test_source_hit_rate_extracted_filenames():
+    m = SourceHitRateMetric(threshold=1.0)
+    # Expected filename only vs full retrieved paths with directories and unrelated files
+    m.measure(
+        _tc(
+            metadata={
+                "expected_sources": ["ISOFAQ.pdf"],
+                "source_ids": [
+                    "Ask-Me/News And Alerts/ISOFAQ.pdf",
+                    "Ask-Me/Operations FAQ’s/ISOFAQ.pdf",
+                    "Ask-Me/Operations and Annual Inventory/Operations Tasks/Liquidation/Liquidation Reference Guide.pdf",
+                    "Ask-Me/Operations and Annual Inventory/Store Systems/Aged_Liquidation.pdf",
+                ],
+            }
+        )
+    )
+    assert m.score == 1.0 and m.is_successful()
+    assert "Found matching documents: ['ISOFAQ.pdf']" in m.reason
+
+
+def test_source_hit_rate_windows_slashes_and_case():
+    m = SourceHitRateMetric(threshold=1.0)
+    m.measure(
+        _tc(
+            metadata={
+                "expected_sources": ["CPRGoBackAide.pdf"],
+                "source_ids": [r"Ask-Me\Customer Service\cprgobackaide.pdf"],
+            }
+        )
+    )
+    assert m.score == 1.0 and m.is_successful()
+
+
 def test_keyword_coverage_is_case_insensitive():
     m = KeywordCoverageMetric(threshold=0.5)
     m.measure(_tc(actual_output="Refunds within 30 DAYS", metadata={"required_keywords": ["30 days", "annual"]}))
@@ -183,7 +216,7 @@ def test_pipeline_error_is_recorded_not_raised(tmp_path):
 
 
 def test_reports_written(tmp_path):
-    run = _run(FixedPipeline(answer="nope"), tmp_path, CASE)
+    run = _run(FixedPipeline(answer="nope", sources=["other"]), tmp_path, CASE)
     paths = write_reports(run, tmp_path / "reports")
     data = json.loads(paths["json"].read_text())
     assert data["status"] == FAIL and data["summary"]["total_cases"] == 1

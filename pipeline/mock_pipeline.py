@@ -45,7 +45,10 @@ class MockRAGPipeline(RAGPipeline):
         q = _tokens(query)
         sentences = re.split(r"(?<=[.!?])\s+", docs[0]["content"])
         ranked = sorted(sentences, key=lambda s: len(q & _tokens(s)), reverse=True)
-        return " ".join(ranked[:2])
+        top_sentences = [s for s in ranked if len(q & _tokens(s)) > 0]
+        if not top_sentences:
+            top_sentences = ranked[:3]
+        return " ".join(top_sentences[:3])
 
     def run(self, query: str) -> RAGResponse:
         docs = self._retrieve(query)
@@ -55,6 +58,3 @@ class MockRAGPipeline(RAGPipeline):
             source_ids=[d["id"] for d in docs],
             metadata={"pipeline": self.name, "top_k": self.top_k},
         )
-
-
-MockPipeline = MockRAGPipeline

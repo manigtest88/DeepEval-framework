@@ -129,7 +129,7 @@ def main(argv=None) -> int:
     run = evaluator.run(cases, dataset_name=os.path.basename(str(dataset_path)))
 
     output_dir = Path(args.output_dir) if args.output_dir else settings.reports_dir
-    reports = write_reports(run, output_dir)
+    write_reports(run, output_dir)
     print_console_summary(run)
 
     log.info("Reports generated in: %s", output_dir / run.run_id)

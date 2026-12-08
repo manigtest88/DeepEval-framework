@@ -217,7 +217,6 @@ class AgentCoreClient:
         answer_parts: list[str] = []
         retrieved_contexts: list[str] = []
         source_ids: list[str] = []
-        tool_calls: list[dict[str, Any]] = []
         tool_result_parts: list[str] = []
         metadata: dict[str, Any] = {"session_id": session_id}
 
@@ -234,11 +233,6 @@ class AgentCoreClient:
                     for item in tool_result_items:
                         if isinstance(item, dict) and "text" in item:
                             tool_result_parts.append(item["text"])
-
-            elif "contentBlockStart" in event:
-                start_block = event["contentBlockStart"].get("start", {})
-                if "toolUse" in start_block:
-                    tool_calls.append(start_block["toolUse"])
 
             elif "contentBlockStop" in event:
                 # If we accumulated toolResult fragments, parse the complete JSON now

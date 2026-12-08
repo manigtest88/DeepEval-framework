@@ -1,13 +1,47 @@
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
+.env.*/
+
+# Python bytecode & packaging artifacts
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Test, lint, and DeepEval caches
 .pytest_cache/
 .deepeval/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & local secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Generated evaluation reports & logs
 reports/*
 !reports/.gitkeep
 !reports/samples/
 logs/
+*.log
+
+# IDE & editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
 .DS_Store
 Thumbs.db
-*.log
+Desktop.ini

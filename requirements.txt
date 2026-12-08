@@ -1,6 +1,6 @@
 # Core evaluation framework
 deepeval>=3.0
-# AWS Bedrock judge (only needed when EVAL_PROVIDER=bedrock)
+# AWS Bedrock judge & AgentCore SDK
 aiobotocore~=3.10.0
 boto3~=1.43.117
 # Configuration & secrets

@@ -22,11 +22,17 @@ def test_compass_dataset_loading():
     assert "PID is closed" in c1.required_keywords
     assert "merchandise returns to sales floor" in c1.required_keywords
 
+    # Check case COM003
+    c3 = cases[2]
+    assert c3.id == "COM003"
+    assert c3.expected_sources == ["EnterpriseFulfillmentBestPractices.pdf"]
+    assert "BOPIS" in c3.required_keywords
+
     # Check case COM006
     c6 = cases[5]
     assert c6.id == "COM006"
-    assert c6.expected_sources == ["EnterpriseFulfillmentBestPractices.pdf"]
-    assert "Mobile Warrior" in c6.required_keywords
+    assert c6.expected_sources == ["Return_Scenarios.pdf"]
+    assert "receipt lookup first" in c6.required_keywords
 
 
 def test_compass_adapter_response_parsing():

@@ -1,6 +1,6 @@
 """Central configuration: environment variables + thresholds.yaml.
 
-Configured exclusively for Amazon Bedrock Claude 3.5 Sonnet v2 as LLM-as-a-Judge.
+Configured for Amazon Bedrock Claude as LLM-as-a-Judge.
 """
 
 from __future__ import annotations
@@ -36,9 +36,6 @@ class Settings:
     include_reason: bool = True
     strict_mode: bool = False
     suites: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
-    eval_provider: str = "bedrock"
-    agent_runtime_arn: str = ""
-    agentcore_harness_arn: str = ""
 
     def metric_config(self, suite: str, metric: str) -> dict[str, Any]:
         return self.suites.get(suite, {}).get(metric, {})
@@ -117,7 +114,4 @@ def load_settings(config_path: str | None = None) -> Settings:
         include_reason=bool(judge.get("include_reason", True)),
         strict_mode=bool(judge.get("strict_mode", False)),
         suites=suites,
-        eval_provider="bedrock",
-        agent_runtime_arn=os.getenv("AGENT_RUNTIME_ARN", ""),
-        agentcore_harness_arn=os.getenv("AGENTCORE_HARNESS_ARN", ""),
     )

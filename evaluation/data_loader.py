@@ -18,15 +18,15 @@ _LIST_FIELDS = ("expected_sources", "required_keywords", "tags", "retrieval_cont
 def _split_list(value: Any) -> list[str]:
     """Split a string or list of values into a list of cleaned strings.
     
-    Supports delimiters '|' and ';' commonly used in CSV datasets.
+    Supports delimiters '|', ';', and ',' commonly used in CSV datasets.
     """
     if value is None or value == "":
         return []
     if isinstance(value, list):
         return [str(v).strip() for v in value if str(v).strip()]
     if isinstance(value, str):
-        # Determine separator: prefer '|' if present, otherwise ';' if present
-        sep = "|" if "|" in value else (";" if ";" in value else None)
+        # Determine separator: prefer '|' if present, then ';', then ','
+        sep = "|" if "|" in value else (";" if ";" in value else ("," if "," in value else None))
         if sep:
             return [v.strip() for v in value.split(sep) if v.strip()]
         return [value.strip()] if value.strip() else []
