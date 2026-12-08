@@ -23,20 +23,62 @@ def write_json(run: RunResult, path: Path) -> Path:
 
 
 def write_csv(run: RunResult, path: Path) -> Path:
-    columns = ["run_id", "case_id", "case_status", "suite", "metric", "kind",
-               "status", "score", "threshold", "reason", "query", "latency_seconds"]
+    columns = [
+        "run_id",
+        "case_id",
+        "case_status",
+        "query",
+        "expected_output",
+        "actual_output",
+        "suite",
+        "metric",
+        "kind",
+        "status",
+        "score",
+        "threshold",
+        "passed",
+        "reason",
+        "error",
+        "latency_seconds",
+    ]
     with path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         for case in run.cases:
-            base = {"run_id": run.run_id, "case_id": case.case_id, "case_status": case.status,
-                    "query": case.query, "latency_seconds": case.latency_seconds}
-            if case.error:
-                writer.writerow({**base, "status": ERROR, "reason": case.error})
+            base = {
+                "run_id": run.run_id,
+                "case_id": case.case_id,
+                "case_status": case.status,
+                "query": case.query,
+                "expected_output": case.expected_output or "",
+                "actual_output": case.actual_output or "",
+                "error": case.error or "",
+                "latency_seconds": case.latency_seconds,
+            }
+            if case.error and not case.metrics:
+                writer.writerow({
+                    **base,
+                    "suite": "pipeline",
+                    "metric": "invocation",
+                    "kind": "error",
+                    "status": ERROR,
+                    "score": 0.0,
+                    "threshold": 1.0,
+                    "passed": False,
+                    "reason": case.error,
+                })
             for m in case.metrics:
-                writer.writerow({**base, "suite": m.suite, "metric": m.metric, "kind": m.kind,
-                                 "status": m.status, "score": m.score,
-                                 "threshold": m.threshold, "reason": m.reason})
+                writer.writerow({
+                    **base,
+                    "suite": m.suite,
+                    "metric": m.metric,
+                    "kind": m.kind,
+                    "status": m.status,
+                    "score": m.score,
+                    "threshold": m.threshold,
+                    "passed": m.status == "PASS",
+                    "reason": m.reason,
+                })
     return path
 
 

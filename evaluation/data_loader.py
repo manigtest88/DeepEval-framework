@@ -12,9 +12,25 @@ from utils.logger import get_logger
 
 log = get_logger("data_loader")
 
-# In CSV files, list fields hold multiple values separated by this character.
-CSV_LIST_SEPARATOR = "|"
 _LIST_FIELDS = ("expected_sources", "required_keywords", "tags", "retrieval_context", "source_ids")
+
+
+def _split_list(value: Any) -> list[str]:
+    """Split a string or list of values into a list of cleaned strings.
+    
+    Supports delimiters '|' and ';' commonly used in CSV datasets.
+    """
+    if value is None or value == "":
+        return []
+    if isinstance(value, list):
+        return [str(v).strip() for v in value if str(v).strip()]
+    if isinstance(value, str):
+        # Determine separator: prefer '|' if present, otherwise ';' if present
+        sep = "|" if "|" in value else (";" if ";" in value else None)
+        if sep:
+            return [v.strip() for v in value.split(sep) if v.strip()]
+        return [value.strip()] if value.strip() else []
+    return [str(value).strip()]
 
 
 class DatasetError(ValueError):
@@ -36,22 +52,36 @@ class RAGTestCase:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any], position: int) -> "RAGTestCase":
-        query = (raw.get("query") or "").strip()
+        # Normalize all keys to lowercase without extra spaces
+        normalized = {str(k).strip().lower(): v for k, v in raw.items() if v is not None}
+        
+        query = str(normalized.get("query") or "").strip()
         if not query:
-            raise DatasetError(f"Test case #{position} is missing a 'query'")
-        data = {k: raw.get(k) for k in cls.__dataclass_fields__ if raw.get(k) not in (None, "")}
-        data["id"] = str(raw.get("id") or f"TC{position:03d}")
-        data["query"] = query
+            raise DatasetError(f"Test case #{position} is missing a 'query' (or 'Query')")
+
+        data: dict[str, Any] = {
+            "id": str(normalized.get("id") or f"TC{position:03d}"),
+            "query": query,
+            "expected_output": normalized.get("expected_output") or None,
+        }
+
+        # Parse list fields
         for name in _LIST_FIELDS:
-            value = data.get(name, [])
-            if isinstance(value, str):
-                value = [v.strip() for v in value.split(CSV_LIST_SEPARATOR) if v.strip()]
-            data[name] = list(value)
+            data[name] = _split_list(normalized.get(name))
+
+        # Optional single actual_output
+        if "actual_output" in normalized and normalized["actual_output"]:
+            data["actual_output"] = str(normalized["actual_output"])
+
         return cls(**data)
 
 
-def load_test_cases(path: str | Path, tags: list[str] | None = None) -> list[RAGTestCase]:
-    """Load test cases from a .json or .csv file, optionally filtered by tag."""
+def load_test_cases(
+    path: str | Path,
+    tags: list[str] | None = None,
+    limit: int | None = None,
+) -> list[RAGTestCase]:
+    """Load test cases from a .json or .csv file, optionally filtered by tag or limited in count."""
     path = Path(path)
     if not path.exists():
         raise DatasetError(f"Dataset not found: {path}")
@@ -64,7 +94,7 @@ def load_test_cases(path: str | Path, tags: list[str] | None = None) -> list[RAG
             if not isinstance(rows, list):
                 raise DatasetError(f"{path.name}: top-level JSON must be a list of test cases")
         elif suffix == ".csv":
-            with path.open(encoding="utf-8", newline="") as f:
+            with path.open(encoding="utf-8-sig", newline="") as f:
                 rows = list(csv.DictReader(f))
         else:
             raise DatasetError(f"Unsupported dataset format {suffix!r} (use .json or .csv)")
@@ -80,6 +110,9 @@ def load_test_cases(path: str | Path, tags: list[str] | None = None) -> list[RAG
 
     if tags:
         cases = [c for c in cases if set(tags) & set(c.tags)]
+
+    if limit is not None and limit > 0:
+        cases = cases[:limit]
 
     log.info("Loaded %d test case(s) from %s", len(cases), path.name)
     return cases

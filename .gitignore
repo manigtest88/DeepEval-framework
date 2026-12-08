@@ -8,3 +8,6 @@ reports/*
 !reports/.gitkeep
 !reports/samples/
 logs/
+.DS_Store
+Thumbs.db
+*.log

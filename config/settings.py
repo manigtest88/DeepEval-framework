@@ -1,4 +1,7 @@
-"""Central configuration: environment variables + thresholds.yaml."""
+"""Central configuration: environment variables + thresholds.yaml.
+
+Configured exclusively for Amazon Bedrock Claude 3.5 Sonnet v2 as LLM-as-a-Judge.
+"""
 
 from __future__ import annotations
 
@@ -17,11 +20,14 @@ load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 SUITES = ("retrieval", "generation", "end_to_end")
 
+DEFAULT_BEDROCK_MODEL = "us.anthropic.claude-sonnet-4-6"
+DEFAULT_BEDROCK_REGION = "us-east-1"
+
 
 @dataclass
 class Settings:
     eval_model: str
-    eval_provider: str
+    aws_region: str
     pipeline_path: str
     dataset_path: Path
     config_path: Path
@@ -30,29 +36,28 @@ class Settings:
     include_reason: bool = True
     strict_mode: bool = False
     suites: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
+    eval_provider: str = "bedrock"
+    agent_runtime_arn: str = ""
+    agentcore_harness_arn: str = ""
 
     def metric_config(self, suite: str, metric: str) -> dict[str, Any]:
         return self.suites.get(suite, {}).get(metric, {})
 
     @property
     def has_judge_credentials(self) -> bool:
-        """True if an LLM judge is likely configured for EVAL_PROVIDER.
+        """True if AWS Bedrock credentials can be resolved.
 
-        For other providers configured via `deepeval set-...`, set
-        EVAL_JUDGE_CONFIGURED=true.
+        Checks explicit AWS credentials (AWS_ACCESS_KEY_ID, AWS_PROFILE) or
+        the standard boto3 credentials provider chain (IAM role, SSO, etc.).
         """
-        if self.eval_provider == "bedrock":
-            # AWS keys, a named profile, or any other boto3 credential source
-            if os.getenv("AWS_ACCESS_KEY_ID") or os.getenv("AWS_PROFILE"):
-                return True
-            try:
-                import boto3
-                return boto3.Session().get_credentials() is not None
-            except Exception:
-                return False
-        return bool(os.getenv("OPENAI_API_KEY")) or os.getenv(
-            "EVAL_JUDGE_CONFIGURED", ""
-        ).lower() in ("1", "true", "yes")
+        if os.getenv("AWS_ACCESS_KEY_ID") or os.getenv("AWS_PROFILE"):
+            return True
+        try:
+            import boto3
+            session = boto3.Session(region_name=self.aws_region)
+            return session.get_credentials() is not None
+        except Exception:
+            return False
 
 
 def _resolve(path_str: str) -> Path:
@@ -80,19 +85,39 @@ def load_settings(config_path: str | None = None) -> Settings:
             if not 0.0 <= float(threshold) <= 1.0:
                 raise ValueError(f"{suite}.{name}: threshold must be in [0, 1], got {threshold}")
 
-    provider = (os.getenv("EVAL_PROVIDER") or judge.get("provider", "openai")).lower()
-    if provider not in ("openai", "bedrock"):
-        raise ValueError(f"EVAL_PROVIDER must be 'openai' or 'bedrock', got {provider!r}")
+    aws_region = (
+        os.getenv("AWS_REGION")
+        or os.getenv("AWS_DEFAULT_REGION")
+        or judge.get("region", DEFAULT_BEDROCK_REGION)
+    )
+
+    eval_model = (
+        os.getenv("EVAL_MODEL")
+        or os.getenv("BEDROCK_MODEL_ID")
+        or judge.get("model", DEFAULT_BEDROCK_MODEL)
+    )
+
+    pipeline_path = os.getenv(
+        "RAG_PIPELINE",
+        "pipeline.agentcore_adapter:AgentCorePipeline",
+    )
+
+    dataset_path = _resolve(
+        os.getenv("EVAL_DATASET", "data/compass_test_cases.csv")
+    )
 
     return Settings(
-        eval_provider=provider,
-        eval_model=os.getenv("EVAL_MODEL") or judge.get("model", "gpt-4.1-mini"),
-        pipeline_path=os.getenv("RAG_PIPELINE", "pipeline.mock_pipeline:MockRAGPipeline"),
-        dataset_path=_resolve(os.getenv("EVAL_DATASET", "data/rag_test_cases.json")),
+        eval_model=eval_model,
+        aws_region=aws_region,
+        pipeline_path=pipeline_path,
+        dataset_path=dataset_path,
         config_path=config_file,
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         reports_dir=_resolve(os.getenv("EVAL_REPORTS_DIR", "reports")),
         include_reason=bool(judge.get("include_reason", True)),
         strict_mode=bool(judge.get("strict_mode", False)),
         suites=suites,
+        eval_provider="bedrock",
+        agent_runtime_arn=os.getenv("AGENT_RUNTIME_ARN", ""),
+        agentcore_harness_arn=os.getenv("AGENTCORE_HARNESS_ARN", ""),
     )

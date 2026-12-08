@@ -55,3 +55,6 @@ class MockRAGPipeline(RAGPipeline):
             source_ids=[d["id"] for d in docs],
             metadata={"pipeline": self.name, "top_k": self.top_k},
         )
+
+
+MockPipeline = MockRAGPipeline
